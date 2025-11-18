@@ -274,6 +274,114 @@ parameters:
 			path: ../src/webauthn/src/AttestationStatement/CompoundAttestationStatementSupport.php
 
 		-
+			rawMessage: Cannot cast mixed to int.
+			identifier: cast.int
+			count: 2
+			path: ../src/webauthn/src/AttestationStatement/PackedAttestationStatementSupport.php
+
+		-
+			rawMessage: Cannot access offset 1 on array|false.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: ../src/webauthn/src/AttestationStatement/TPMAttestationStatementSupport.php
+
+		-
+			rawMessage: Cannot cast mixed to int.
+			identifier: cast.int
+			count: 2
+			path: ../src/webauthn/src/AttestationStatement/TPMAttestationStatementSupport.php
+
+		-
+			rawMessage: Cannot cast mixed to string.
+			identifier: cast.string
+			count: 3
+			path: ../src/webauthn/src/AttestationStatement/TPMAttestationStatementSupport.php
+
+		-
+			rawMessage: @@readonly property Webauthn\AuthenticationExtensions\AuthenticationExtensions::$extensions is assigned outside of the constructor.
+			identifier: property.readOnlyByPhpDocAssignNotInConstructor
+			count: 3
+			path: ../src/webauthn/src/AuthenticationExtensions/AuthenticationExtensions.php
+
+		-
+			rawMessage: 'Method Webauthn\AuthenticationExtensions\AuthenticationExtensions::offsetGet() never returns null so it can be removed from the return type.'
+			identifier: return.unusedType
+			count: 1
+			path: ../src/webauthn/src/AuthenticationExtensions/AuthenticationExtensions.php
+
+		-
+			rawMessage: Cannot access offset 'payeeName' on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: ../src/webauthn/src/AuthenticationExtensions/PaymentExtensionOutputChecker.php
+
+		-
+			rawMessage: Cannot access offset 'payeeOrigin' on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: ../src/webauthn/src/AuthenticationExtensions/PaymentExtensionOutputChecker.php
+
+		-
+			rawMessage: Cannot access offset 'rpId' on mixed.
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: ../src/webauthn/src/AuthenticationExtensions/PaymentExtensionOutputChecker.php
+
+		-
+			rawMessage: 'Construct empty() is not allowed. Use more strict comparison.'
+			identifier: empty.notAllowed
+			count: 2
+			path: ../src/webauthn/src/AuthenticationExtensions/PaymentExtensionOutputChecker.php
+
+		-
+			rawMessage: 'Method Webauthn\AuthenticationExtensions\PaymentExtensionOutputChecker::validatePayeeName() has parameter $paymentData with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: ../src/webauthn/src/AuthenticationExtensions/PaymentExtensionOutputChecker.php
+
+		-
+			rawMessage: 'Method Webauthn\AuthenticationExtensions\PaymentExtensionOutputChecker::validatePayeeOrigin() has parameter $paymentData with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: ../src/webauthn/src/AuthenticationExtensions/PaymentExtensionOutputChecker.php
+
+		-
+			rawMessage: 'Method Webauthn\AuthenticationExtensions\PaymentExtensionOutputChecker::validateRequiredFields() has parameter $paymentData with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: ../src/webauthn/src/AuthenticationExtensions/PaymentExtensionOutputChecker.php
+
+		-
+			rawMessage: 'Method Webauthn\AuthenticationExtensions\PaymentExtensionOutputChecker::validateRpId() has parameter $paymentData with no value type specified in iterable type array.'
+			identifier: missingType.iterableValue
+			count: 1
+			path: ../src/webauthn/src/AuthenticationExtensions/PaymentExtensionOutputChecker.php
+
+		-
+			rawMessage: 'Part $actualPayeeName (mixed) of encapsed string cannot be cast to string.'
+			identifier: encapsedStringPart.nonString
+			count: 1
+			path: ../src/webauthn/src/AuthenticationExtensions/PaymentExtensionOutputChecker.php
+
+		-
+			rawMessage: 'Part $actualPayeeOrigin (mixed) of encapsed string cannot be cast to string.'
+			identifier: encapsedStringPart.nonString
+			count: 1
+			path: ../src/webauthn/src/AuthenticationExtensions/PaymentExtensionOutputChecker.php
+
+		-
+			rawMessage: 'Part $actualRpId (mixed) of encapsed string cannot be cast to string.'
+			identifier: encapsedStringPart.nonString
+			count: 1
+			path: ../src/webauthn/src/AuthenticationExtensions/PaymentExtensionOutputChecker.php
+
+		-
+			rawMessage: 'Should not use node with type "Expr_Empty", please change the code.'
+			identifier: ekinoBannedCode.expression
+			count: 2
+			path: ../src/webauthn/src/AuthenticationExtensions/PaymentExtensionOutputChecker.php
+
+		-
 			rawMessage: '''
 				Instanceof references deprecated class Webauthn\PublicKeyCredentialSource:
 				since 5.3, use CredentialRecord instead. Will be removed in 6.0.
@@ -479,6 +587,60 @@ parameters:
 			identifier: instanceof.deprecatedClass
 			count: 1
 			path: ../src/webauthn/src/Counter/ThrowExceptionIfInvalid.php
+
+		-
+			rawMessage: 'Parameter $payeeName of class Webauthn\SecurePaymentConfirmation\CollectedClientAdditionalPaymentData constructor expects string, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: ../src/webauthn/src/Denormalizer/CollectedClientAdditionalPaymentDataDenormalizer.php
+
+		-
+			rawMessage: 'Parameter $payeeOrigin of class Webauthn\SecurePaymentConfirmation\CollectedClientAdditionalPaymentData constructor expects string, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: ../src/webauthn/src/Denormalizer/CollectedClientAdditionalPaymentDataDenormalizer.php
+
+		-
+			rawMessage: 'Parameter $rpId of class Webauthn\SecurePaymentConfirmation\CollectedClientAdditionalPaymentData constructor expects string, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: ../src/webauthn/src/Denormalizer/CollectedClientAdditionalPaymentDataDenormalizer.php
+
+		-
+			rawMessage: 'Parameter $topOrigin of class Webauthn\SecurePaymentConfirmation\CollectedClientAdditionalPaymentData constructor expects string, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: ../src/webauthn/src/Denormalizer/CollectedClientAdditionalPaymentDataDenormalizer.php
+
+		-
+			rawMessage: 'Parameter $displayName of class Webauthn\SecurePaymentConfirmation\PaymentCredentialInstrument constructor expects string, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: ../src/webauthn/src/Denormalizer/PaymentCredentialInstrumentDenormalizer.php
+
+		-
+			rawMessage: 'Parameter $icon of class Webauthn\SecurePaymentConfirmation\PaymentCredentialInstrument constructor expects string, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: ../src/webauthn/src/Denormalizer/PaymentCredentialInstrumentDenormalizer.php
+
+		-
+			rawMessage: 'Parameter $iconMustBeShown of class Webauthn\SecurePaymentConfirmation\PaymentCredentialInstrument constructor expects bool, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: ../src/webauthn/src/Denormalizer/PaymentCredentialInstrumentDenormalizer.php
+
+		-
+			rawMessage: 'Parameter $currency of class Webauthn\SecurePaymentConfirmation\PaymentCurrencyAmount constructor expects string, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: ../src/webauthn/src/Denormalizer/PaymentCurrencyAmountDenormalizer.php
+
+		-
+			rawMessage: 'Parameter $value of class Webauthn\SecurePaymentConfirmation\PaymentCurrencyAmount constructor expects string, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: ../src/webauthn/src/Denormalizer/PaymentCurrencyAmountDenormalizer.php
 
 		-
 			rawMessage: '''

@@ -74,7 +74,12 @@ final readonly class AttestationResponseController
                 throw new BadRequestHttpException('The credentials already exists');
             }
             $this->credentialSourceRepository->saveCredentialSource($credentialSource);
-            return $this->successHandler->onSuccess($request);
+            return $this->successHandler->onSuccess(
+                $request,
+                $publicKeyCredential,
+                $publicKeyCredentialCreationOptions,
+                $userEntity
+            );
         } catch (Throwable $throwable) {
             if ($throwable instanceof MissingFeatureException) {
                 throw new HttpNotImplementedException($throwable->getMessage(), $throwable);

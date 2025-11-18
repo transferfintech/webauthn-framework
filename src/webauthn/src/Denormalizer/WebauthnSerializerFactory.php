@@ -68,6 +68,10 @@ final readonly class WebauthnSerializerFactory
             new SignalCurrentUserDetailsDenormalizer(),
             new SignalUnknownCredentialDenormalizer(),
             new TrustPathDenormalizer(),
+            new PaymentCurrencyAmountDenormalizer(),
+            new PaymentCredentialInstrumentDenormalizer(),
+            new CollectedClientAdditionalPaymentDataDenormalizer(),
+            new CollectedClientPaymentDataDenormalizer(),
             new UidNormalizer(),
             new ArrayDenormalizer(),
             new ObjectNormalizer(

@@ -135,6 +135,7 @@ vendor/bin/phpunit tests/symfony/functional/
 
 **Static analysis (if PHP files changed):**
 ```bash
+castor rector
 castor phpstan
 castor ecs
 ```

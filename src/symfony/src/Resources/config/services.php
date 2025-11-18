@@ -38,8 +38,12 @@ use Webauthn\Denormalizer\AuthenticatorAssertionResponseDenormalizer;
 use Webauthn\Denormalizer\AuthenticatorAttestationResponseDenormalizer;
 use Webauthn\Denormalizer\AuthenticatorDataDenormalizer;
 use Webauthn\Denormalizer\AuthenticatorResponseDenormalizer;
+use Webauthn\Denormalizer\CollectedClientAdditionalPaymentDataDenormalizer;
 use Webauthn\Denormalizer\CollectedClientDataDenormalizer;
+use Webauthn\Denormalizer\CollectedClientPaymentDataDenormalizer;
 use Webauthn\Denormalizer\ExtensionDescriptorDenormalizer;
+use Webauthn\Denormalizer\PaymentCredentialInstrumentDenormalizer;
+use Webauthn\Denormalizer\PaymentCurrencyAmountDenormalizer;
 use Webauthn\Denormalizer\PublicKeyCredentialDenormalizer;
 use Webauthn\Denormalizer\PublicKeyCredentialDescriptorNormalizer;
 use Webauthn\Denormalizer\PublicKeyCredentialOptionsDenormalizer;
@@ -258,6 +262,26 @@ return static function (ContainerConfigurator $container): void {
         ]);
     $service
         ->set(SignalUnknownCredentialDenormalizer::class)
+        ->tag('serializer.normalizer', [
+            'priority' => 1024,
+        ]);
+    $service
+        ->set(CollectedClientPaymentDataDenormalizer::class)
+        ->tag('serializer.normalizer', [
+            'priority' => 1024,
+        ]);
+    $service
+        ->set(CollectedClientAdditionalPaymentDataDenormalizer::class)
+        ->tag('serializer.normalizer', [
+            'priority' => 1024,
+        ]);
+    $service
+        ->set(PaymentCurrencyAmountDenormalizer::class)
+        ->tag('serializer.normalizer', [
+            'priority' => 1024,
+        ]);
+    $service
+        ->set(PaymentCredentialInstrumentDenormalizer::class)
         ->tag('serializer.normalizer', [
             'priority' => 1024,
         ]);

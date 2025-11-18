@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Payment Confirmation - Example</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .payment-form {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            background: #f9f9f9;
+        }
+        .payment-details {
+            margin: 20px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 4px;
+        }
+        .amount {
+            font-size: 2em;
+            font-weight: bold;
+            color: #2563eb;
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #1d4ed8;
+        }
+        button:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+        .error {
+            color: #dc2626;
+            padding: 10px;
+            background: #fef2f2;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+        .success {
+            color: #16a34a;
+            padding: 10px;
+            background: #f0fdf4;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Secure Payment Confirmation</h1>
+
+    <div class="payment-form">
+        <h2>Payment Details</h2>
+        <div class="payment-details">
+            <p><strong>Merchant:</strong> <span id="merchant-name">Example Store</span></p>
+            <p><strong>Amount:</strong> <span class="amount" id="amount">99.99 EUR</span></p>
+            <p><strong>Transaction ID:</strong> <span id="transaction-id">txn_abc123</span></p>
+        </div>
+
+        <!--
+            Example 1: Using Stimulus Controller (Recommended)
+            This approach uses the existing authentication-controller
+        -->
+        <form id="payment-form-stimulus"
+              data-controller="webauthn--authentication"
+              data-action="submit->webauthn--authentication#authenticate"
+              data-webauthn--authentication-options-url-value="/payment/options"
+              data-webauthn--authentication-result-url-value="/payment/verify"
+              data-webauthn--authentication-success-redirect-uri-value="/payment/success">
+
+            <!-- Transaction ID (sent to server for validation) -->
+            <input type="hidden" name="transactionId" value="txn_abc123">
+
+            <!-- Result (auto-filled by controller) -->
+            <input type="hidden" data-webauthn--authentication-target="result">
+
+            <button type="submit">
+                Confirm Payment with Biometrics
+            </button>
+        </form>
+
+        <!-- Example 2: Vanilla JavaScript (Without Stimulus) -->
+        <form id="payment-form-vanilla" style="display: none;">
+            <button type="submit" id="confirm-payment-btn">
+                Confirm Payment with Biometrics
+            </button>
+        </form>
+
+        <div id="message"></div>
+    </div>
+
+    <!-- Include Stimulus controllers (for Example 1) -->
+    <script type="module">
+        import { Application } from 'https://unpkg.com/@hotwired/stimulus/dist/stimulus.js';
+        // Import your webauthn controllers
+        // import { AuthenticationController } from './controllers/authentication-controller.js';
+
+        // const application = Application.start();
+        // application.register('webauthn--authentication', AuthenticationController);
+    </script>
+
+    <!-- Vanilla JavaScript Example (Example 2) -->
+    <script type="module">
+        import { startAuthentication } from 'https://unpkg.com/@simplewebauthn/browser/dist/bundle/index.js';
+
+        // Only show vanilla form if Stimulus is not available
+        const stimulusForm = document.getElementById('payment-form-stimulus');
+        const vanillaForm = document.getElementById('payment-form-vanilla');
+
+        // For demo purposes, let's use vanilla JS
+        stimulusForm.style.display = 'none';
+        vanillaForm.style.display = 'block';
+
+        const messageDiv = document.getElementById('message');
+        const confirmBtn = document.getElementById('confirm-payment-btn');
+
+        vanillaForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            confirmBtn.disabled = true;
+            messageDiv.innerHTML = '';
+
+            try {
+                const transactionId = document.getElementById('transaction-id').textContent;
+
+                // Step 1: Get WebAuthn options from server
+                // IMPORTANT: Only send transaction ID, never payment amounts!
+                const optionsResponse = await fetch('/payment/options', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        transactionId: transactionId,
+                    }),
+                });
+
+                if (!optionsResponse.ok) {
+                    throw new Error('Failed to get payment options');
+                }
+
+                const options = await optionsResponse.json();
+
+                // Step 2: Start WebAuthn authentication with payment extension
+                // The browser will show a payment confirmation dialog
+                const credential = await startAuthentication({
+                    optionsJSON: options,
+                });
+
+                // Step 3: Verify the payment confirmation
+                const verifyResponse = await fetch('/payment/verify', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(credential),
+                });
+
+                const result = await verifyResponse.json();
+
+                if (result.success) {
+                    messageDiv.innerHTML = '<div class="success">Payment confirmed successfully!</div>';
+                    // Redirect to success page
+                    setTimeout(() => {
+                        window.location.href = '/payment/success';
+                    }, 2000);
+                } else {
+                    throw new Error(result.error || 'Payment verification failed');
+                }
+
+            } catch (error) {
+                console.error('Payment error:', error);
+                messageDiv.innerHTML = `<div class="error">Error: ${error.message}</div>`;
+            } finally {
+                confirmBtn.disabled = false;
+            }
+        });
+
+        // Listen for WebAuthn events (if using Stimulus)
+        document.addEventListener('webauthn:authentication:success', (event) => {
+            console.log('Payment confirmed:', event.detail);
+            messageDiv.innerHTML = '<div class="success">Payment confirmed successfully!</div>';
+        });
+
+        document.addEventListener('webauthn:authentication:error', (event) => {
+            console.error('Payment error:', event.detail);
+            messageDiv.innerHTML = `<div class="error">Error: ${event.detail.error.message}</div>`;
+        });
+
+        document.addEventListener('webauthn:unsupported', () => {
+            messageDiv.innerHTML = '<div class="error">WebAuthn is not supported in this browser</div>';
+            confirmBtn.disabled = true;
+        });
+    </script>
+</body>
+</html>
